@@ -15,14 +15,15 @@ export default function PrivacyPage() {
         <p>
           Your name, email address and password (stored securely by our authentication provider), and the details you
           give in your stall application: business name, contact email, optional phone number and website, stall
-          preferences and the time you gave consent.
+          preferences and the time you confirmed you had read this notice.
         </p>
 
         <h3>Why we collect it</h3>
         <p>
           Only to assess your application, contact you about it and, if approved, show your business name and
-          description on the stalls page. The lawful basis is your consent, which you give when you submit an
-          application.
+          description on the stalls page. The lawful basis is that processing is necessary to take steps you ask for
+          before entering into a contract for a stall (UK GDPR Article 6(1)(b)). Card payments are handled by Stripe;
+          we never receive your card number.
         </p>
 
         <h3>Who can see it</h3>

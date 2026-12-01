@@ -29,48 +29,27 @@ const str = (formData, key) => String(formData.get(key) || '').trim();
 // ---------- Applications ----------
 
 // Approve: mark approved and publish a stall on the site plan.
+// Done by one database function, so the decision and the pitch are saved together or not at all.
 export async function approveApplication(formData) {
   const { supabase } = await requireAdmin();
-  const id = str(formData, 'id');
-  const note = str(formData, 'note') || null;
-  const pitch = str(formData, 'pitch') || null;
-
-  const { data: app, error } = await supabase
-    .from('applications')
-    .update({ status: 'approved', admin_note: note, updated_at: new Date().toISOString() })
-    .eq('id', id)
-    .select('id, event_id, business_name, category_id, description')
-    .single();
-  if (error || !app) back(formData, { error: error?.message || 'Application not found' });
-
-  const { error: stallError } = await supabase.from('stalls').upsert(
-    {
-      event_id: app.event_id,
-      application_id: app.id,
-      name: app.business_name,
-      category_id: app.category_id,
-      description: app.description,
-      pitch_code: pitch,
-      is_published: true,
-    },
-    { onConflict: 'application_id' }
-  );
+  const { error } = await supabase.rpc('approve_application', {
+    p_id: str(formData, 'id'),
+    p_note: str(formData, 'note') || null,
+    p_pitch: str(formData, 'pitch').toUpperCase() || null,
+  });
   refresh();
-  if (stallError) back(formData, { error: `Approved, but pitch ${pitch} is already taken. Choose another pitch on the Stalls tab.` });
-  back(formData);
+  back(formData, error ? { error: error.message } : {});
 }
 
-// Reject: mark rejected and remove any stall that was published from it.
+// Reject: mark rejected and remove any stall that was published from it (one transaction).
 export async function rejectApplication(formData) {
   const { supabase } = await requireAdmin();
-  const id = str(formData, 'id');
-  await supabase
-    .from('applications')
-    .update({ status: 'rejected', admin_note: str(formData, 'note') || null, updated_at: new Date().toISOString() })
-    .eq('id', id);
-  await supabase.from('stalls').delete().eq('application_id', id);
+  const { error } = await supabase.rpc('reject_application', {
+    p_id: str(formData, 'id'),
+    p_note: str(formData, 'note') || null,
+  });
   refresh();
-  back(formData);
+  back(formData, error ? { error: error.message } : {});
 }
 
 export async function setPayment(formData) {

@@ -42,7 +42,7 @@ export async function submitApplication(prevState, formData) {
   const validSessions = (event.sessions || []).map((s) => s.id);
   if (!values.sessions.length || values.sessions.some((s) => !validSessions.includes(s)))
     errors.sessions = 'Choose at least one date.';
-  if (!consent) errors.consent = 'We need your consent to process this application.';
+  if (!consent) errors.consent = 'Please confirm you have read the privacy notice.';
 
   if (Object.keys(errors).length) return { errors, values };
 

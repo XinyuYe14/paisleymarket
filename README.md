@@ -25,9 +25,10 @@ traders apply online; organisers review applications, allocate pitches and messa
 ## Run it locally
 
 1. Install Node.js 20 or newer.
-2. Create a free project at https://supabase.com (region: London).
+2. Create a free project at https://supabase.com (region: EU – Frankfurt `eu-central-1`, used by the live project).
 3. In Supabase, open **SQL Editor**, paste the contents of `supabase/schema.sql` and click **Run**.
    This creates the tables and two example events (Christmas market and Easter fair).
+   For a project created before 1 Dec 2026, also run `supabase/migrations/002_fee_snapshot_and_atomic_decisions.sql`.
 4. In Supabase, open **Authentication → Sign In / Providers → Email** and switch **Confirm email** off (simpler for testing).
 5. Copy `.env.local.example` to `.env.local` and fill in the values from **Project Settings → API**.
 6. Install and start:

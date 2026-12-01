@@ -13,7 +13,7 @@ export default async function DashboardPage({ searchParams }) {
   const { data: apps } = await supabase
     .from('applications')
     .select(
-      'id, business_name, status, payment_status, admin_note, stall_type, sessions, created_at, categories!applications_category_id_fkey(name), events!applications_event_id_fkey(id, slug, name, sessions, stall_types, payment_link), stalls(pitch_code)'
+      'id, business_name, status, payment_status, fee_amount, admin_note, stall_type, sessions, created_at, categories!applications_category_id_fkey(name), events!applications_event_id_fkey(id, slug, name, sessions, stall_types, payment_link), stalls(pitch_code)'
     )
     .eq('user_id', user.id)
     .order('created_at', { ascending: false });
@@ -73,7 +73,8 @@ export default async function DashboardPage({ searchParams }) {
             {apps.map((a) => {
               const type = lookup(a.events?.stall_types, a.stall_type);
               const dates = a.sessions.map((s) => lookup(a.events?.sessions, s)?.label || s);
-              const fee = type ? type.fee * Math.max(1, a.sessions.length) : null;
+              // Fee stored by the database when the application was submitted.
+              const fee = a.fee_amount != null ? Number(a.fee_amount) : type ? type.fee * Math.max(1, a.sessions.length) : null;
               const pitch = Array.isArray(a.stalls) ? a.stalls[0]?.pitch_code : a.stalls?.pitch_code;
               return (
                 <article key={a.id} className="card stall">

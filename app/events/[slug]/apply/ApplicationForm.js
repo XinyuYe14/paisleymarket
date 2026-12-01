@@ -111,11 +111,12 @@ export default function ApplicationForm({ event, categories, defaultEmail }) {
         <label className="option">
           <input type="checkbox" name="consent" required />
           <span>
-            I agree that the organisers may store and use these details to assess my application, as described in the{' '}
+            I have read the{' '}
             <a href="/privacy" target="_blank">
               privacy notice
-            </a>
-            . I can delete my data at any time.
+            </a>{' '}
+            and understand that the organisers will use these details to assess my application. I can delete my data at
+            any time.
           </span>
         </label>
         <Err msg={e.consent} />

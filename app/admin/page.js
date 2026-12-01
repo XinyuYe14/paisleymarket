@@ -101,7 +101,7 @@ export default async function AdminPage({ searchParams }) {
 async function Applications({ supabase, event, status, Back }) {
   const { data: all } = await supabase
     .from('applications')
-    .select('id, business_name, description, contact_email, phone, website, stall_type, needs_power, sessions, status, payment_status, admin_note, created_at, categories!applications_category_id_fkey(name), profiles(full_name)')
+    .select('id, business_name, description, contact_email, phone, website, stall_type, needs_power, sessions, status, payment_status, fee_amount, admin_note, created_at, categories!applications_category_id_fkey(name), profiles(full_name)')
     .eq('event_id', event.id)
     .order('created_at');
   const { data: taken } = await supabase.from('stalls').select('pitch_code').eq('event_id', event.id);
@@ -176,6 +176,7 @@ async function Applications({ supabase, event, status, Back }) {
                       <div className="small muted">
                         {type?.label || a.stall_type} · {a.sessions.map((s) => lookup(event.sessions, s)?.label || s).join('; ')}
                         {a.needs_power ? ' · needs power' : ''}
+                        {a.fee_amount != null && <> · fee <b>£{Number(a.fee_amount)}</b></>}
                       </div>
                       {a.admin_note && <div className="small">Note: {a.admin_note}</div>}
                     </td>
