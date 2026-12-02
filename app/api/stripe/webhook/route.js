@@ -50,11 +50,13 @@ export async function POST(request) {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
-  const { data: app } = await admin
+  const { data: app, error: readError } = await admin
     .from('applications')
     .select('id, status, payment_status, fee_amount')
     .eq('id', applicationId)
     .maybeSingle();
+  // A server error makes Stripe retry the event later, so a temporary problem is not lost.
+  if (readError) return NextResponse.json({ error: readError.message }, { status: 500 });
 
   // Only an approved, unpaid application whose stored fee matches the amount paid in pounds is marked as paid.
   const paid = (session.amount_total ?? -1) / 100;
@@ -63,12 +65,13 @@ export async function POST(request) {
     (session.currency || '').toLowerCase() === 'gbp' && Number(app.fee_amount) === paid;
 
   if (matches) {
-    await admin
+    const { error: updateError } = await admin
       .from('applications')
       .update({ payment_status: 'paid' })
       .eq('id', applicationId)
       .eq('payment_status', 'unpaid');
+    if (updateError) return NextResponse.json({ error: updateError.message }, { status: 500 });
   }
   // Anything that does not match stays unpaid for the organiser to check in the Stripe dashboard.
-  return NextResponse.json({ received: true, updated: Boolean(matches) });
+  return NextResponse.json({ received: true, updated: Boolean(matches), found: Boolean(app) });
 }
