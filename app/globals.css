@@ -181,3 +181,27 @@ select { width: auto; }
 .admin-actions select, .form select { width: 100%; }
 .stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 760px) { .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* mobile: collapsed menu and list view of the site plan */
+.nav-toggle { position: absolute; opacity: 0; pointer-events: none; }
+.nav-btn { display: none; }
+.fp-list { display: none; }
+@media (max-width: 640px) {
+  .nav-btn { display: inline-flex; align-items: center; gap: 8px; color: #fff; padding: 8px 12px; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 8px; cursor: pointer; font-size: 0.95rem; }
+  .nav-btn .bars, .nav-btn .bars::before, .nav-btn .bars::after { display: block; width: 16px; height: 2px; background: currentColor; position: relative; content: ''; }
+  .nav-btn .bars::before { position: absolute; top: -5px; }
+  .nav-btn .bars::after { position: absolute; top: 5px; }
+  .nav-toggle:focus-visible + .nav-btn { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .site-header .nav { display: none; width: 100%; flex-direction: column; align-items: stretch; padding-bottom: 12px; }
+  .nav-toggle:checked ~ .nav { display: flex; }
+  .site-header .nav a, .site-header .nav button { width: 100%; text-align: left; }
+  .floorplan .fp-grid { display: none; }
+  .fp-list { display: grid; gap: 14px; }
+  .fp-list h3 { font-size: 0.85rem; margin: 0 0 6px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .fp-list ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .fp-list li { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fp-list li.free { color: var(--muted); background: #fdfaf4; }
+  .fp-list li.hl { outline: 3px solid var(--gold); }
+  .fp-list i { flex: none; width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .fp-list .free-swatch { border: 1.5px dashed #c9bda9; background: #fdfaf4; }
+}

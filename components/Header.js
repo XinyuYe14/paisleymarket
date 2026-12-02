@@ -14,6 +14,10 @@ export default async function Header() {
         <Link href="/" className="brand">
           <span className="star" aria-hidden="true">✦</span> Paisley Markets
         </Link>
+        <input type="checkbox" id="nav-toggle" className="nav-toggle" aria-label="Show menu" />
+        <label htmlFor="nav-toggle" className="nav-btn" aria-hidden="true">
+          <span className="bars" /> Menu
+        </label>
         <nav className="nav" aria-label="Main">
           <Link href="/events">Events</Link>
           {featured && <Link href={`${base}/stalls`}>Stalls</Link>}

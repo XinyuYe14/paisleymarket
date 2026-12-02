@@ -41,6 +41,27 @@ export default function FloorPlan({ layout, stalls, categories, highlight }) {
           </div>
         ))}
       </div>
+      {/* Phone-width alternative: the same pitches as a list, so nothing is cut off. */}
+      <div className="fp-list" aria-label="Site plan as a list">
+        {rows.map((r) => (
+          <div key={r} className="fp-list-row">
+            <h3>Row {r}</h3>
+            <ul>
+              {codes
+                .filter((c) => c.startsWith(r) && /^\d+$/.test(c.slice(r.length)))
+                .map((code) => {
+                  const s = byPitch[code];
+                  return (
+                    <li key={code} className={`${s ? 'taken' : 'free'} ${highlight === code ? 'hl' : ''}`}>
+                      <i style={s ? { background: COLOURS[s.category_id] || '#2b5444' } : undefined} className={s ? '' : 'free-swatch'} />
+                      <b>{code}</b> {s ? s.name : 'Free'}
+                    </li>
+                  );
+                })}
+            </ul>
+          </div>
+        ))}
+      </div>
       {categories && (
         <figcaption className="fp-legend">
           {categories.map((c) => (
